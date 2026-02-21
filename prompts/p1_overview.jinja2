@@ -1,0 +1,25 @@
+Analyze the following companies based on their web presence.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### Homepage Content
+---
+{{ c.homepage_content }}
+---
+
+### About Page Content
+---
+{{ c.about_page_content }}
+---
+
+{% endfor %}
+
+For each company, produce a "Company Overview" section with:
+- What the company does (1-2 sentences)
+- Business model (SaaS / marketplace / services / hybrid)
+- Estimated company stage (startup / growth / enterprise)
+- Key differentiator claims (as stated by the company)
+- Notable partnerships or integrations mentioned
+
+Format as markdown with H3 subheadings per company.

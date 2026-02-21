@@ -1,0 +1,20 @@
+Analyze the marketing/sales funnel strategy of the following competitors.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### Full Site Content
+---
+{{ c.full_site_content }}
+---
+
+{% endfor %}
+
+For each company, produce a "Funnel Strategy Breakdown" section with:
+- Awareness: content marketing, SEO signals, social proof placement
+- Consideration: comparison pages, case studies, demo/trial offers
+- Conversion: CTA strategy, friction reducers (free trial, money-back, etc.)
+- Retention signals: community, education, onboarding content
+- Primary conversion mechanism (PLG / sales-led / hybrid)
+
+Format as markdown.

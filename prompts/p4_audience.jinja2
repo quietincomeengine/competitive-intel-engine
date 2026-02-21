@@ -1,0 +1,20 @@
+Identify the target audience of the following competitors based on language, positioning, and content signals.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### All Pages Content
+---
+{{ c.all_pages_content }}
+---
+
+{% endfor %}
+
+For each company, produce a "Target Audience Identification" section with:
+- Primary persona (role, seniority, company size)
+- Secondary persona(s) if evident
+- Language complexity level (technical vs accessible)
+- Industry vertical signals
+- Evidence supporting each identification [cite specific copy]
+
+Format as markdown.

@@ -1,0 +1,26 @@
+Based on the following pre-analyzed data, produce a SWOT analysis for each competitor.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### Company Overview
+{{ c.A1_output }}
+
+### Pricing Analysis
+{{ c.A2_output }}
+
+### Messaging Analysis
+{{ c.A3_output }}
+
+### Target Audience
+{{ c.A4_output }}
+
+### Funnel Strategy
+{{ c.A5_output }}
+
+---
+{% endfor %}
+
+For each company, produce a "SWOT Analysis" section as a 2x2 markdown table with 3-5 bullet points per quadrant. Each bullet must reference specific evidence from the analysis above.
+
+Mark each point with confidence: [HIGH], [MEDIUM], or [LOW].

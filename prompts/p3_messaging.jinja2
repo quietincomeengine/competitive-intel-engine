@@ -1,0 +1,21 @@
+Extract and analyze the core messaging of the following competitors.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### Homepage Content (hero, CTAs, taglines)
+---
+{{ c.homepage_content }}
+---
+
+{% endfor %}
+
+For each company, produce a "Core Messaging & Value Proposition" section with:
+- Primary headline / tagline
+- Value proposition (what outcome do they promise?)
+- Messaging framework: is it pain-driven, aspiration-driven, or feature-driven?
+- Emotional vs rational appeal ratio
+- Call-to-action language and urgency signals
+- Key phrases repeated across pages (messaging pillars)
+
+Format as markdown.

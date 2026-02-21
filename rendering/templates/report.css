@@ -1,0 +1,101 @@
+/* Competitive Intelligence Report — PDF Stylesheet */
+
+@page {
+    size: A4;
+    margin: 2cm;
+
+    @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 9px;
+        color: #888;
+    }
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a1a;
+}
+
+h1 {
+    font-size: 22pt;
+    color: #111;
+    border-bottom: 3px solid #2563eb;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 16pt;
+    color: #1e40af;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+    margin-top: 32px;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 13pt;
+    color: #333;
+    margin-top: 20px;
+    page-break-after: avoid;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+}
+
+th {
+    background-color: #1e40af;
+    color: #fff;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:nth-child(even) td {
+    background-color: #f9fafb;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+strong {
+    color: #111;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 32px 0;
+}
+
+code {
+    background-color: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10pt;
+}
+
+blockquote {
+    border-left: 4px solid #2563eb;
+    padding-left: 16px;
+    margin-left: 0;
+    color: #555;
+    font-style: italic;
+}

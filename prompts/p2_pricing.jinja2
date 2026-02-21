@@ -1,0 +1,22 @@
+Analyze the pricing strategy of the following competitors.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### Pricing Page Content
+---
+{{ c.pricing_page_content }}
+---
+
+{% endfor %}
+
+For each company, produce a "Pricing Model Analysis" section with:
+- Pricing model type (freemium / tiered / usage-based / flat-rate / custom)
+- Tier breakdown: name, price, key features, target persona per tier
+- Feature gating strategy (what's locked behind upgrades)
+- Pricing psychology signals (anchoring, decoy tiers, annual discount %)
+- Comparison to typical {{ industry }} pricing patterns
+
+If no public pricing exists, note this and analyze what signals suggest about their pricing approach (e.g., "Contact Sales" = enterprise-focused).
+
+Output as markdown with a comparison table where applicable.

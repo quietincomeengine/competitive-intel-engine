@@ -1,0 +1,25 @@
+Compare the following competitors across key dimensions.
+
+{% for c in competitors %}
+## {{ c.company_name }}
+
+### Overview
+{{ c.A1_output }}
+
+### Pricing
+{{ c.A2_output }}
+
+### Messaging
+{{ c.A3_output }}
+
+---
+{% endfor %}
+
+Industry: {{ industry }}
+
+Produce a "Competitive Differentiation Matrix" as a markdown table with:
+- Rows: Pricing Model, Target Audience, Primary Value Prop, Key Feature, Conversion Strategy, Content Maturity, Brand Positioning
+- Columns: one per competitor
+- Cell values: concise (5-10 words max)
+
+Below the table, write 2-3 sentences on the most significant differentiators.
