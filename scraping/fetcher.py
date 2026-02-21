@@ -1,4 +1,13 @@
 from __future__ import annotations
+import sys
+import asyncio
+
+if sys.platform.startswith("win"):
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+C:\Users\13038\Desktop\Claude Projects\competitive-intel-engine\scraping\crawler.py
+
+from __future__ import annotations
 
 import logging
 from dataclasses import dataclass

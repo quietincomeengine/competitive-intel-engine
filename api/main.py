@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
 
 from api.schemas import (
@@ -7,7 +7,7 @@ from api.schemas import (
     ReportStatus,
     ReportStatusResponse,
 )
-from orchestrator.pipeline import Pipeline
+from orchestrator.pipeline import run_pipeline_task
 from orchestrator.state import ReportStateStore
 
 app = FastAPI(
@@ -19,20 +19,20 @@ state_store = ReportStateStore()
 
 
 @app.post("/reports/generate", response_model=ReportResponse)
-async def generate_report(request: ReportRequest):
-    """Queue a new competitive intelligence report for generation."""
+async def generate_report(request: ReportRequest, background_tasks: BackgroundTasks):
     response = ReportResponse()
     state_store.create(response.report_id, request)
 
-    pipeline = Pipeline()
-    pipeline.submit(response.report_id, request)
-
+    background_tasks.add_task(
+        run_pipeline_task,
+        response.report_id,
+        request.model_dump(mode="json"),
+    )
     return response
 
 
 @app.get("/reports/{report_id}/status", response_model=ReportStatusResponse)
 async def get_report_status(report_id: str):
-    """Poll the status of a report being generated."""
     state = state_store.get(report_id)
     if state is None:
         raise HTTPException(status_code=404, detail="Report not found")
@@ -41,7 +41,6 @@ async def get_report_status(report_id: str):
 
 @app.get("/reports/{report_id}/download")
 async def download_report(report_id: str):
-    """Download the completed report file."""
     state = state_store.get(report_id)
     if state is None:
         raise HTTPException(status_code=404, detail="Report not found")

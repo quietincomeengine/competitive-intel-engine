@@ -1,37 +1,5 @@
-# API
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-pydantic==2.10.4
-
-# Task Queue
-celery[redis]==5.4.0
-redis==5.2.1
-
-# Scraping
-playwright==1.49.1
-beautifulsoup4==4.12.3
-markdownify==0.14.1
-
-# LLM
-anthropic==0.42.0
-
-# Templating
-Jinja2==3.1.5
-
-# PDF Generation
-weasyprint==63.1
-
-# Database
-sqlalchemy==2.0.36
-psycopg2-binary==2.9.10
-alembic==1.14.0
-
-# Utilities
-python-dotenv==1.0.1
-httpx==0.28.1
-tenacity==9.0.0
-
-# Dev / Testing
-pytest==8.3.4
-pytest-asyncio==0.25.0
-pytest-cov==6.0.0
+fastapi
+uvicorn[standard]
+httpx
+beautifulsoup4
+pydantic
